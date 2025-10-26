@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 赛博朋克暗黑系主题变量 */
+:root {
+  --neon-blue: #00f3ff;
+  --neon-pink: #ff00c1;
+  --neon-purple: #a300ff;
+  --neon-green: #39ff14;
+  --dark-bg: #0a0b14;
+  --darker-bg: #05050a;
+  --surface-bg: #121428;
+  --text-color: #e0e0e0;
+}
+
+/* 浅色主题变量 - 柔和蓝灰配色 */
+.light {
+  --neon-blue: #0d6efd;
+  --neon-pink: #d63384;
+  --neon-purple: #6f42c1;
+  --neon-green: #198754;
+  --dark-bg: #f8f9fa;
+  --darker-bg: #e9ecef;
+  --surface-bg: #ffffff;
+  --text-color: #212529;
+}
+
+/* 赛博朋克风格的全局样式 */
+body {
+  background-color: var(--dark-bg);
+  background-image: 
+    radial-gradient(circle at 25% 35%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 65%, rgba(255, 0, 193, 0.05) 0%, transparent 50%),
+    linear-gradient(to bottom, transparent 0%, var(--darker-bg) 100%);
+  background-attachment: fixed;
+  color: var(--text-color);
+}
+
+/* 浅色主题背景 - 柔和渐变 */
+.light body {
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(13, 110, 253, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(214, 51, 132, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+}
+
+/* 添加全局自定义字体 */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* 霓虹发光效果 */
+.neon-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+}
+
+.neon-pink {
+  color: var(--neon-pink);
+  text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+}
+
+.neon-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 5px var(--neon-purple), 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+}
+
+.neon-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+}
+
+/* 霓虹边框效果 */
+.border-neon-blue {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+}
+
+.border-neon-pink {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink);
+}
+
+.border-neon-purple {
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 5px var(--neon-purple), 0 0 10px var(--neon-purple);
+}
+
+/* 故障艺术效果 - 增强版 */
+.glitch {
+  position: relative;
+  animation: glitch-text 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  opacity: 0.9;
+}
+
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch::before {
+  left: 6px;
+  text-shadow: 
+    4px 0 var(--neon-pink),
+    -4px 0 var(--neon-purple);
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 55%);
+  animation: glitch-anim 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  opacity: 0.8;
+}
+
+.glitch::after {
+  left: -6px;
+  text-shadow: 
+    -4px 0 var(--neon-blue),
+    4px 0 var(--neon-pink);
+  clip-path: polygon(0 45%, 100% 55%, 100% 100%, 0 100%);
+  animation: glitch-anim2 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  opacity: 0.8;
+}
+
+@keyframes glitch-text {
+  0%, 100% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+  10% {
+    transform: translate(-3px, 2px);
+    filter: hue-rotate(90deg);
+  }
+  20% {
+    transform: translate(-1px, 0px);
+    filter: hue-rotate(0deg);
+  }
+  30% {
+    transform: translate(3px, 2px);
+    filter: hue-rotate(180deg);
+  }
+  40% {
+    transform: translate(1px, -1px);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: translate(-2px, 2px);
+    filter: hue-rotate(-90deg);
+  }
+  60% {
+    transform: translate(-3px, 1px);
+    filter: hue-rotate(0deg);
+  }
+  70% {
+    transform: translate(2px, 1px);
+    filter: hue-rotate(270deg);
+  }
+  80% {
+    transform: translate(-1px, -1px);
+    filter: hue-rotate(0deg);
+  }
+  90% {
+    transform: translate(1px, 2px);
+    filter: hue-rotate(90deg);
+  }
+}
+
+@keyframes glitch-anim {
+  0%, 100% { 
+    left: 6px;
+    top: 0;
+  }
+  10% { 
+    left: 2px;
+    top: 2px;
+  }
+  20% { 
+    left: -2px;
+    top: -1px;
+  }
+  30% { 
+    left: 4px;
+    top: 1px;
+  }
+  40% { 
+    left: -1px;
+    top: 2px;
+  }
+  50% { 
+    left: 3px;
+    top: -2px;
+  }
+  60% { 
+    left: 1px;
+    top: 1px;
+  }
+  70% { 
+    left: -3px;
+    top: -1px;
+  }
+  80% { 
+    left: 5px;
+    top: 2px;
+  }
+  90% { 
+    left: -2px;
+    top: 1px;
+  }
+}
+
+@keyframes glitch-anim2 {
+  0%, 100% { 
+    left: -6px;
+    top: 0;
+  }
+  10% { 
+    left: 2px;
+    top: -2px;
+  }
+  20% { 
+    left: -4px;
+    top: 1px;
+  }
+  30% { 
+    left: 3px;
+    top: -1px;
+  }
+  40% { 
+    left: -1px;
+    top: 2px;
+  }
+  50% { 
+    left: 4px;
+    top: -2px;
+  }
+  60% { 
+    left: -2px;
+    top: -1px;
+  }
+  70% { 
+    left: 1px;
+    top: 1px;
+  }
+  80% { 
+    left: -5px;
+    top: -2px;
+  }
+  90% { 
+    left: 3px;
+    top: 2px;
+  }
+}
+
+/* 赛博朋克风格的滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--darker-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink);
+}
+
+/* 科技感网格背景 */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 浅色主题网格背景 */
+.light .grid-bg {
+  background-image: 
+    linear-gradient(rgba(13, 110, 253, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 110, 253, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
